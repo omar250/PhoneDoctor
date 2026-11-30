@@ -22,7 +22,7 @@ class FixActivity : Activity() {
             "🔊 إعدادات الصوت" to Settings.ACTION_SOUND_SETTINGS,
             "📶 الواي فاي" to Settings.ACTION_WIFI_SETTINGS,
             "🔵 البلوتوث" to Settings.ACTION_BLUETOOTH_SETTINGS,
-            "⬆️ تحديث النظام" to Settings.ACTION_SYSTEM_UPDATE_SETTINGS,
+            "⬆️ تحديث النظام" to "android.settings.SYSTEM_UPDATE_SETTINGS",
             "⚙️ الإعدادات العامة (النسخ الاحتياطي وإعادة الضبط)" to Settings.ACTION_SETTINGS
         )
         items.forEach { (title, action) ->
