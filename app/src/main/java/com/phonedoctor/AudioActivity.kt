@@ -106,16 +106,17 @@ class AudioActivity : Activity() {
                 val min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT)
                 if (min <= 0) error("إعدادات تسجيل الصوت غير مدعومة")
-                rec = AudioRecord(MediaRecorder.AudioSource.MIC, sr, AudioFormat.CHANNEL_IN_MONO,
+                val recorder = AudioRecord(MediaRecorder.AudioSource.MIC, sr, AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT, max(min, sr / 5))
-                if (rec.state != AudioRecord.STATE_INITIALIZED) error("تعذر تهيئة الميكروفون")
+                rec = recorder
+                if (recorder.state != AudioRecord.STATE_INITIALIZED) error("تعذر تهيئة الميكروفون")
                 val buf = ShortArray(max(min, 2048))
-                rec.startRecording()
-                if (rec.recordingState != AudioRecord.RECORDSTATE_RECORDING) error("لم يبدأ التسجيل")
+                recorder.startRecording()
+                if (recorder.recordingState != AudioRecord.RECORDSTATE_RECORDING) error("لم يبدأ التسجيل")
                 var peak = 0
                 val end = System.currentTimeMillis() + 5000
                 while (System.currentTimeMillis() < end && recording) {
-                    val n = rec.read(buf, 0, buf.size)
+                    val n = recorder.read(buf, 0, buf.size)
                     if (n < 0) error("تعذر قراءة الميكروفون: $n")
                     var level = 0
                     for (i in 0 until n) level = max(level, abs(buf[i].toInt()))
