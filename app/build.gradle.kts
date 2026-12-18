@@ -6,14 +6,28 @@ plugins {
 android {
     namespace = "com.phonedoctor"
     compileSdk = 35
+
     defaultConfig {
         applicationId = "com.ultra.controlx"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
-    buildTypes { release { isMinifyEnabled = false } }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        release {
+            isMinifyEnabled = false
+            // Signed with the generated debug key for private device testing.
+            // Replace with a private release keystore before public distribution.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
